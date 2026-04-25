@@ -1,147 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>170th CPT — Drill Countdown</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: transparent;
-    font-family: 'DM Mono', 'Courier New', monospace;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    padding: 16px;
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:#0d1117;
+    font-family:'DM Mono','Courier New',monospace;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
   }
-
-  .card {
-    background: #0d1117;
-    border: 1px solid #1e2a38;
-    border-radius: 12px;
-    padding: 28px 24px 20px;
-    width: 100%;
-    max-width: 480px;
+  .card{
+    background:#0d1117;
+    border:1px solid #1e2a38;
+    border-radius:12px;
+    padding:24px 20px 18px;
+    width:100%;
+    max-width:460px;
   }
-
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
+  .header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:16px;
   }
-
-  .eyebrow {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #2e4058;
+  .eyebrow{
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#2e4058;
   }
-
-  .type-badge {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 3px 10px;
-    border-radius: 4px;
-    color: #fff;
-    display: none;
+  .badge{
+    font-size:10px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:3px 10px;
+    border-radius:4px;
+    color:#fff;
   }
-
-  .drill-title {
-    font-size: 18px;
-    font-weight: 500;
-    color: #f0f0f0;
-    margin-bottom: 4px;
-    min-height: 22px;
+  .drill-title{
+    font-size:17px;
+    font-weight:500;
+    color:#f0f0f0;
+    margin-bottom:3px;
   }
-
-  .drill-date {
-    font-size: 12px;
-    color: #2e4058;
-    margin-bottom: 22px;
-    min-height: 16px;
+  .drill-date{
+    font-size:11px;
+    color:#2e4058;
+    margin-bottom:20px;
   }
-
-  .units {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    margin-bottom: 16px;
+  .units{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-bottom:14px;
   }
-
-  .unit {
-    background: #131c27;
-    border: 1px solid #1a2535;
-    border-radius: 8px;
-    padding: 14px 6px 10px;
-    text-align: center;
+  .unit{
+    background:#111927;
+    border:1px solid #1a2535;
+    border-radius:8px;
+    padding:14px 6px 10px;
+    text-align:center;
   }
-
-  .unit-num {
-    font-size: 38px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.02em;
-    transition: color 0.5s;
+  .num{
+    font-size:36px;
+    font-weight:600;
+    line-height:1;
+    letter-spacing:.02em;
+    transition:color .4s;
   }
-
-  .unit-label {
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #2e4058;
-    margin-top: 6px;
+  .lbl{
+    font-size:9px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#2e4058;
+    margin-top:5px;
   }
-
-  .status-msg {
-    font-size: 12px;
-    padding-left: 10px;
-    margin-bottom: 16px;
-    min-height: 16px;
-    transition: color 0.5s, border-color 0.5s;
-    border-left: 2px solid;
+  .status{
+    font-size:11px;
+    padding-left:10px;
+    border-left:2px solid;
+    margin-bottom:14px;
+    min-height:14px;
+    transition:color .4s,border-color .4s;
   }
-
-  .meta {
-    border-top: 1px solid #131c27;
-    padding-top: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  .meta{
+    border-top:1px solid #131c27;
+    padding-top:12px;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
   }
-
-  .meta-row {
-    font-size: 11px;
-    color: #2e4058;
-    display: flex;
-    gap: 10px;
+  .meta-row{
+    font-size:11px;
+    color:#2e4058;
+    display:flex;
+    gap:10px;
   }
-
-  .meta-key {
-    color: #1e2a38;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    min-width: 38px;
+  .meta-key{
+    color:#1e2a38;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    min-width:40px;
+    flex-shrink:0;
   }
-
-  .footer {
-    margin-top: 14px;
-    font-size: 9px;
-    color: #1a2535;
-    letter-spacing: 0.08em;
-    text-align: right;
-  }
-
-  .state-msg {
-    text-align: center;
-    padding: 32px 0;
-    font-size: 12px;
-    color: #2e4058;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .footer{
+    margin-top:14px;
+    font-size:9px;
+    color:#1a2535;
+    letter-spacing:.06em;
+    text-align:right;
   }
 </style>
 </head>
@@ -149,172 +122,85 @@
 <div class="card">
   <div class="header">
     <span class="eyebrow">170th CPT — Next Drill</span>
-    <span class="type-badge" id="typeBadge"></span>
+    <span class="badge" id="typeBadge">MUTA-6</span>
   </div>
-
-  <div id="mainContent">
-    <div class="state-msg" id="stateMsg">Connecting to Notion...</div>
+  <div class="drill-title" id="drillTitle">SRP / PHA</div>
+  <div class="drill-date" id="drillDate"></div>
+  <div class="units">
+    <div class="unit"><div class="num" id="d">--</div><div class="lbl">Days</div></div>
+    <div class="unit"><div class="num" id="h">--</div><div class="lbl">Hours</div></div>
+    <div class="unit"><div class="num" id="m">--</div><div class="lbl">Mins</div></div>
+    <div class="unit"><div class="num" id="s">--</div><div class="lbl">Secs</div></div>
   </div>
+  <div class="status" id="status"></div>
+  <div class="meta">
+    <div class="meta-row"><span class="meta-key">Loc</span><span>CNGC</span></div>
+    <div class="meta-row"><span class="meta-key">Focus</span><span>Soldier Readiness Processing / PHA</span></div>
+  </div>
+  <div class="footer">170th CPT &nbsp;·&nbsp; Update index.html each cycle</div>
 </div>
-
+ 
 <script>
-const NOTION_MCP_URL = "https://mcp.notion.com/mcp";
-const COLLECTION   = "collection://11baae90-e33c-44e4-b7b6-343cc0326796";
-
+/* =====================================================
+   TO UPDATE EACH DRILL CYCLE — change these 3 lines:
+   Month is 0-indexed: Jan=0, Feb=1 ... Jun=5, Jul=6
+   ===================================================== */
+const TITLE  = 'SRP / PHA';
+const TYPE   = 'MUTA-6';
+const START  = new Date(2026, 5, 11, 5, 0);   // June 11 2026
+const END    = new Date(2026, 5, 14, 23, 59); // June 14 2026
+const LOC    = 'CNGC';
+const FOCUS  = 'Soldier Readiness Processing / PHA';
+/* ===================================================== */
+ 
 const TYPE_COLORS = {
-  "IDT":           "#1a7fbd",
-  "AT":            "#2a9d5c",
-  "MUTA-4":        "#c47b16",
-  "MUTA-6":        "#b83030",
-  "RST":           "#7b4fb0",
-  "Funeral Honors":"#555"
+  'IDT':'#1a7fbd','AT':'#2a9d5c','MUTA-4':'#c47b16',
+  'MUTA-6':'#b83030','RST':'#7b4fb0','Funeral Honors':'#555'
 };
-
-function pad(n) { return String(Math.max(0, n)).padStart(2, "0"); }
-
-function getCountdown(dateStr) {
-  const p = dateStr.split("-");
-  const target = new Date(+p[0], +p[1]-1, +p[2], 5, 0, 0);
-  const diff = target - Date.now();
-  if (diff <= 0) return { days:0, hours:0, mins:0, secs:0, past:true };
-  const ts = Math.floor(diff / 1000);
-  const secs  = ts % 60;
-  const tm    = Math.floor(ts / 60);
-  const mins  = tm % 60;
-  const th    = Math.floor(tm / 60);
-  const hours = th % 24;
-  const days  = Math.floor(th / 24);
-  return { days, hours, mins, secs, past:false };
+ 
+function pad(n){ return String(Math.max(0,n)).padStart(2,'0'); }
+function fmt(d){ return d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}); }
+function statusColor(days){ return days<=0?'#e8a317':days<=3?'#d84040':days<=7?'#e8a317':'#2a9d5c'; }
+function statusMsg(days){
+  if(days<=0) return 'Drill is today — formation time.';
+  if(days===1) return 'Tomorrow — confirm accountability now.';
+  if(days<=3) return days+' days out — finalize rosters and check follow-ups.';
+  if(days<=7) return days+' days out — review the battle rhythm.';
+  return days+' days out — on schedule.';
 }
-
-function statusColor(days) {
-  if (days <= 0) return "#e8a317";
-  if (days <= 3) return "#d84040";
-  if (days <= 7) return "#e8a317";
-  return "#2a9d5c";
-}
-
-function statusMsg(days) {
-  if (days <= 0) return "Drill is today — formation time.";
-  if (days === 1) return "Tomorrow — confirm accountability now.";
-  if (days <= 3) return `${days} days out — finalize rosters and check follow-ups.`;
-  if (days <= 7) return `${days} days out — review the battle rhythm.`;
-  return `${days} days out — on schedule.`;
-}
-
-function formatDate(str) {
-  const p = str.split("-");
-  return new Date(+p[0], +p[1]-1, +p[2])
-    .toLocaleDateString("en-US", { weekday:"long", month:"long", day:"numeric", year:"numeric" });
-}
-
-async function fetchDrill() {
-  const today = new Date().toISOString().split("T")[0];
-  const prompt = `Use the Notion MCP to query the Upcoming Drills database at "${COLLECTION}".
-Find the next upcoming drill where "date:Start Date:start" >= "${today}".
-Sort by "date:Start Date:start" ascending, return only the first result.
-Respond ONLY with a raw JSON object — no markdown, no backticks, no explanation:
-{"title":"string","startDate":"YYYY-MM-DD","endDate":"YYYY-MM-DD or null","type":"string or null","location":"string or null","focus":"string or null"}
-If no upcoming drills exist return: {"title":null}`;
-
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 1000,
-      messages: [{ role:"user", content: prompt }],
-      mcp_servers: [{ type:"url", url: NOTION_MCP_URL, name:"notion-mcp" }]
-    })
-  });
-
-  const data = await res.json();
-  const text = (data.content || [])
-    .filter(b => b.type === "text")
-    .map(b => b.text)
-    .join("")
-    .replace(/```json|```/g, "")
-    .trim();
-
-  return JSON.parse(text);
-}
-
-let drill = null;
-let timer = null;
-
-function renderCountdown() {
-  if (!drill || !drill.title) return;
-
-  const cd    = getCountdown(drill.startDate);
-  const color = statusColor(cd.days);
-
-  document.getElementById("days").textContent  = cd.days;
-  document.getElementById("hours").textContent = pad(cd.hours);
-  document.getElementById("mins").textContent  = pad(cd.mins);
-  document.getElementById("secs").textContent  = pad(cd.secs);
-
-  ["days","hours","mins","secs"].forEach(id => {
-    document.getElementById(id).style.color = color;
-  });
-
-  const sm = document.getElementById("statusMsg");
-  sm.textContent   = statusMsg(cd.days);
-  sm.style.color   = color;
-  sm.style.borderColor = color;
-}
-
-function buildUI(d) {
-  const badge = document.getElementById("typeBadge");
-  if (d.type && TYPE_COLORS[d.type]) {
-    badge.textContent = d.type;
-    badge.style.background = TYPE_COLORS[d.type];
-    badge.style.display = "inline-block";
+ 
+/* Populate static fields */
+document.getElementById('drillTitle').textContent = TITLE;
+document.getElementById('drillDate').textContent  =
+  fmt(START) + (START.toDateString()===END.toDateString() ? '' : ' — '+fmt(END));
+const badge = document.getElementById('typeBadge');
+badge.textContent = TYPE;
+badge.style.background = TYPE_COLORS[TYPE] || '#444';
+ 
+function tick(){
+  const diff = START - Date.now();
+  if(diff <= 0){
+    ['d','h','m','s'].forEach(id=>{ document.getElementById(id).textContent='0'; document.getElementById(id).style.color='#e8a317'; });
+    document.getElementById('status').textContent='Drill is today — formation time.';
+    document.getElementById('status').style.color='#e8a317';
+    document.getElementById('status').style.borderColor='#e8a317';
+    return;
   }
-
-  let endDateHtml = "";
-  if (d.endDate && d.endDate !== d.startDate) {
-    endDateHtml = ` — ${formatDate(d.endDate)}`;
-  }
-
-  let metaHtml = "";
-  if (d.location) {
-    metaHtml += `<div class="meta-row"><span class="meta-key">Loc</span><span>${d.location}</span></div>`;
-  }
-  if (d.focus) {
-    metaHtml += `<div class="meta-row"><span class="meta-key">Focus</span><span>${d.focus}</span></div>`;
-  }
-
-  document.getElementById("mainContent").innerHTML = `
-    <div class="drill-title">${d.title}</div>
-    <div class="drill-date">${formatDate(d.startDate)}${endDateHtml}</div>
-    <div class="units">
-      <div class="unit"><div class="unit-num" id="days">--</div><div class="unit-label">Days</div></div>
-      <div class="unit"><div class="unit-num" id="hours">--</div><div class="unit-label">Hours</div></div>
-      <div class="unit"><div class="unit-num" id="mins">--</div><div class="unit-label">Mins</div></div>
-      <div class="unit"><div class="unit-num" id="secs">--</div><div class="unit-label">Secs</div></div>
-    </div>
-    <div class="status-msg" id="statusMsg"></div>
-    ${metaHtml ? `<div class="meta">${metaHtml}</div>` : ""}
-    <div class="footer">Live from Notion &nbsp;·&nbsp; 170th CPT</div>
-  `;
-
-  renderCountdown();
-  timer = setInterval(renderCountdown, 1000);
+  const ts=Math.floor(diff/1000), ss=ts%60, tm=Math.floor(ts/60),
+        mm=tm%60, th=Math.floor(tm/60), hh=th%24, dd=Math.floor(th/24);
+  document.getElementById('d').textContent=dd;
+  document.getElementById('h').textContent=pad(hh);
+  document.getElementById('m').textContent=pad(mm);
+  document.getElementById('s').textContent=pad(ss);
+  const c=statusColor(dd);
+  ['d','h','m','s'].forEach(id=>document.getElementById(id).style.color=c);
+  document.getElementById('status').textContent=statusMsg(dd);
+  document.getElementById('status').style.color=c;
+  document.getElementById('status').style.borderColor=c;
 }
-
-(async () => {
-  try {
-    drill = await fetchDrill();
-    if (!drill.title) {
-      document.getElementById("stateMsg").textContent = "No upcoming drills scheduled.";
-    } else {
-      buildUI(drill);
-    }
-  } catch (e) {
-    document.getElementById("stateMsg").textContent = "Connection error — check console.";
-    console.error(e);
-  }
-})();
+ 
+tick();
+setInterval(tick,1000);
 </script>
 </body>
 </html>
